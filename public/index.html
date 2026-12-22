@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090713">
+<meta name="description" content="Search any Wolvesville player by username and view public stats: level, wins, losses, playtime and more. Free, unofficial community tracker.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wolvesville-player-tracker-9.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wolvesville Tracker">
+<meta property="og:title" content="Wolvesville Tracker – Player Statistics &amp; Game Tools">
+<meta property="og:description" content="Search any Wolvesville player by username and view public stats: level, wins, losses, playtime and more. Free, unofficial community tracker.">
+<meta property="og:url" content="https://wolvesville-player-tracker-9.vercel.app/">
+<meta property="og:image" content="https://wolvesville-player-tracker-9.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wolvesville Tracker">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wolvesville Tracker – Player Statistics &amp; Game Tools">
+<meta name="twitter:description" content="Search any Wolvesville player by username and view public stats: level, wins, losses, playtime and more. Free, unofficial community tracker.">
+<meta name="twitter:image" content="https://wolvesville-player-tracker-9.vercel.app/og-image.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Wolvesville Tracker – Player Statistics &amp; Game Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090713;--panel:#151027;--panel2:#1d1535;--line:#38265a;--purple:#a34cff;--pink:#df5cff;--muted:#a99cbd;--white:#faf7ff;--green:#55dfa0;--red:#ff668d;--blue:#6c8cff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -10%,#40216d 0,transparent 38%),radial-gradient(ellipse at 0% 50%,#1d1233 0,transparent 34%),var(--bg);color:var(--white);font-family:Roboto, 'Helvetica Neue', Arial, sans-serif}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+header{padding:22px clamp(16px,4vw,56px) 25px;border-bottom:1px solid #39245b;background:linear-gradient(110deg,#130d25ed,#0a0814f2);position:relative;overflow:hidden}
+header:after{content:"☾";position:absolute;right:5%;top:-85px;font-size:260px;color:#b36aff12;pointer-events:none}
+.top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1450px;margin:auto}
+.brand{display:flex;align-items:center;gap:12px;min-width:max-content;color:inherit;text-decoration:none;cursor:pointer}
+.wolf{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:32px;background:linear-gradient(145deg,#8d35df,#28134c);border:1px solid #b66cff;box-shadow:0 0 28px #9e48ff45}
+.brand h1{font:800 clamp(22px,3vw,32px) Roboto, 'Helvetica Neue', Arial, sans-serif;margin:0;line-height:1.02;letter-spacing:-.5px}
+.brand span{display:block;color:#c47cff;font:italic 700 17px Roboto;margin-top:3px}
+.search{display:flex;max-width:650px;flex:1;background:#0d0a19;border:1px solid #67409a;border-radius:17px;overflow:hidden;box-shadow:0 0 32px #8b35ff18;min-width:0}
+.search:focus-within{border-color:#c27aff;box-shadow:0 0 0 3px #a34cff22,0 0 32px #8b35ff25}
+.search input{min-width:0;flex:1;background:transparent;border:0;color:white;padding:16px 18px;font-size:16px;outline:none}
+.search input::placeholder{color:#8f829f}
+.search button,.primary{border:0;background:linear-gradient(110deg,#8c35f4,#c03cf5);color:white;font-weight:800;padding:0 23px;cursor:pointer;transition:filter .2s,transform .2s}
+.search button:hover,.primary:hover{filter:brightness(1.12)}
+.search button:active,.primary:active{transform:scale(.98)}
+.search button:disabled{opacity:.65;cursor:wait}
+.hint{position:relative;z-index:1;max-width:1450px;margin:10px auto 0;color:#b9a9ce;text-align:right;font-size:12px}
+.layout{display:grid;grid-template-columns:205px minmax(0,1fr);max-width:1500px;margin:auto;gap:24px;padding:24px clamp(14px,3vw,38px)}
+nav{display:flex;flex-direction:column;gap:8px;align-self:start;position:sticky;top:18px}
+nav a{padding:13px 15px;border-radius:12px;color:#c5b9d8;text-decoration:none;font-weight:700;transition:background .2s,color .2s}
+nav a:hover,nav a.active{background:linear-gradient(90deg,#6426ad,#3a1c66);color:white}
+nav a.active{border-left:4px solid #d15bff;padding-left:11px}
+main{min-width:0}
+.landing{min-height:480px;border:1px solid #4b2e78;border-radius:26px;padding:clamp(26px,5vw,58px);background:radial-gradient(ellipse at 90% 15%,#7d36ba38,transparent 35%),linear-gradient(125deg,#1d1235,#100b1f 65%,#170d2c);position:relative;overflow:hidden;display:flex;align-items:center}
+.landing:after{content:"🐺";position:absolute;right:5%;bottom:-35px;font-size:clamp(130px,24vw,280px);opacity:.09;filter:drop-shadow(0 0 30px #a34cff);pointer-events:none}
+.landing-inner{position:relative;z-index:1;max-width:720px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#d9b8ff;background:#6c35a52e;border:1px solid #8e55c4;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:#61e5a5;box-shadow:0 0 10px #61e5a5}
+.landing h2{font:800 clamp(38px,6vw,66px)/1.02 Roboto, 'Helvetica Neue', Arial, sans-serif;letter-spacing:-1.8px;margin:22px 0 16px}
+.landing h2 em{font-style:normal;background:linear-gradient(100deg,#bd7bff,#f18bff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,2vw,19px);line-height:1.7;color:#c6bad8;max-width:630px;margin:0}
+.search-callout{display:flex;align-items:center;gap:12px;margin-top:28px;color:#e5d7f7;font-weight:700}
+.search-callout .arrow{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#8c35f4}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:22px}
+.feature-card{background:#171129d9;border:1px solid #382654;border-radius:17px;padding:18px}
+.feature-card .symbol{font-size:24px}
+.feature-card strong{display:block;font:700 16px Roboto, 'Helvetica Neue', Arial, sans-serif;margin:9px 0 5px}
+.feature-card p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
+.hidden{display:none!important}
+.profile-head{border:1px solid #4a2d78;border-radius:22px;padding:24px;background:radial-gradient(ellipse at 90% 30%,#45226a88,transparent 50%),linear-gradient(110deg,#1c1232,#100c20);display:flex;align-items:center;gap:20px;position:relative;overflow:hidden}
+.avatar{width:108px;height:108px;border-radius:50%;display:grid;place-items:center;font-size:48px;background:linear-gradient(145deg,#a33cff,#37156d);border:4px solid #bd68ff;box-shadow:0 0 30px #9d43ff55;flex-shrink:0;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.profile-head h2{font:800 clamp(26px,4vw,38px) Roboto, 'Helvetica Neue', Arial, sans-serif;margin:0 0 8px;overflow-wrap:anywhere}
+.pill{display:inline-block;background:#54258d;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:800;margin:3px 6px 3px 0}
+.pill.status{background:#153b32;color:#80efbb}
+.muted{color:var(--muted)}
+.profile-message{margin:9px 0 0;line-height:1.55;color:#c9bdd9}
+.profile-note{margin-left:auto;color:#d28aff;font:22px Roboto, 'Helvetica Neue', Arial, sans-serif;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:17px 0}
+.stat{background:linear-gradient(145deg,#1a1830,#151124);border:1px solid #3b2b5a;border-radius:17px;padding:18px;min-height:120px}
+.stat .ico{font-size:25px}
+.stat strong{display:block;font:800 clamp(24px,3vw,31px) Roboto, 'Helvetica Neue', Arial, sans-serif;margin:7px 0 1px;overflow-wrap:anywhere}
+.stat small{color:var(--muted);font-size:13px}
+.green{color:var(--green)}.red{color:var(--red)}.purple{color:#bd75ff}
+.row3{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:13px}
+.card{background:linear-gradient(145deg,#19132c,#100d1e);border:1px solid #3a285b;border-radius:18px;padding:19px;min-width:0}
+.card h3{font:700 18px Roboto, 'Helvetica Neue', Arial, sans-serif;margin:0 0 16px}
+.team-list{display:grid;gap:13px}
+.team-line{display:grid;grid-template-columns:82px 1fr 45px;gap:9px;align-items:center;font-size:13px}
+.track{height:9px;background:#2c2340;border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#7954ff,#cb63ff)}
+.team-line:nth-child(2) .fill{background:linear-gradient(90deg,#b34cff,#ed6bce)}
+.team-line:nth-child(3) .fill{background:linear-gradient(90deg,#e59b43,#f4c46d)}
+.feature{display:flex;gap:14px;align-items:center}
+.art{width:84px;height:92px;border-radius:14px;background:linear-gradient(145deg,#7b254f,#321e5d);display:grid;place-items:center;font-size:39px;overflow:hidden;flex-shrink:0}
+.art img{width:100%;height:100%;object-fit:cover}
+.feature strong{font:800 21px Roboto, 'Helvetica Neue', Arial, sans-serif;display:block;overflow-wrap:anywhere}
+.feature p{font-size:13px;line-height:1.45;color:var(--muted);margin:5px 0 0}
+.list{display:grid;gap:12px}
+.list div{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-bottom:1px solid #302342;padding-bottom:9px}
+.list b{white-space:nowrap}
+.notice{margin-top:16px;padding:14px 17px;border-radius:14px;background:#20152e;border:1px solid #573b78;color:#cbbddd;font-size:13px;line-height:1.55}
+.notice b{color:#fff}
+.message{margin:15px 0;padding:13px 16px;border-radius:13px;background:#20152e;border:1px solid #5b3d7c;color:#d8c8ed;line-height:1.5}
+.message.error{border-color:#873b59;background:#2b1422;color:#ffb1c6}
+.message.success{border-color:#286b50;background:#10251f;color:#9af0c5}
+.loadingbar{height:3px;background:#2b2040;overflow:hidden;border-radius:9px;margin-top:12px}
+.loadingbar:after{content:"";display:block;width:35%;height:100%;background:linear-gradient(90deg,#8c35f4,#ee79ff);animation:load 1s infinite ease-in-out}
+@keyframes load{from{transform:translateX(-110%)}to{transform:translateX(310%)}}
+.section-title{font:800 22px Roboto, 'Helvetica Neue', Arial, sans-serif;margin:25px 0 12px}
+.notice a,.footer a{color:#d39aff;text-decoration:underline;text-underline-offset:3px}.legal{scroll-margin-top:20px}
+.footer{text-align:center;padding:26px;color:#9e8ab9;font-size:12px}
+.brand:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #e1a3ff;outline-offset:3px}
+@media(max-width:950px){.layout{grid-template-columns:1fr;gap:15px}nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:3px}nav a{white-space:nowrap}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.row3{grid-template-columns:1fr 1fr}.row3 .card:last-child{grid-column:1/-1}.profile-note{display:none}}
+@media(max-width:650px){header{padding:15px 13px 19px}.top{align-items:stretch;flex-direction:column;gap:16px}.brand{align-self:flex-start}.wolf{width:48px;height:48px;font-size:28px}.brand h1{font-size:25px}.brand span{font-size:15px}.search{width:100%;max-width:none}.search input{padding:14px 13px;font-size:15px}.search button{padding:0 14px;font-size:13px}.hint{text-align:left;margin-top:9px}.layout{padding:13px 11px}.landing{min-height:0;padding:27px 21px;border-radius:20px}.landing h2{font-size:43px}.landing:after{right:-20px;bottom:-24px}.features{grid-template-columns:1fr;gap:9px}.feature-card{padding:14px}.feature-card p{max-width:400px}.profile-head{padding:16px;gap:13px}.avatar{width:76px;height:76px;font-size:34px}.profile-head h2{font-size:25px}.pill{font-size:10px;padding:6px 9px}.profile-message{font-size:13px}.grid{gap:9px;margin:11px 0}.stat{padding:13px;min-height:104px}.stat strong{font-size:25px}.stat small{font-size:12px}.row3{grid-template-columns:1fr}.row3 .card:last-child{grid-column:auto}.card{padding:16px}.team-line{grid-template-columns:75px 1fr 38px}.section-title{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* === VISUAL IDENTITY: Wolvesville Tracker — desktop + mobile === */
+:root{
+ --bg:#070510;--panel:#100d20;--panel2:#19132d;--line:#38205f;
+ --purple:#a84cff;--pink:#e45cff;--muted:#a99bbf;--white:#fbf8ff;
+ --green:#52d88f;--red:#ff4d83;--blue:#477cff;
+}
+body{
+ background:
+  radial-gradient(ellipse at 82% 4%,rgba(106,48,180,.30),transparent 30%),
+  radial-gradient(ellipse at 3% 75%,rgba(71,28,133,.25),transparent 32%),
+  linear-gradient(180deg,#090615 0%,#070510 100%);
+}
+header{
+ padding:20px clamp(16px,3vw,42px) 17px;
+ border-bottom:1px solid #3b2163;
+ background:
+  radial-gradient(circle at 88% 40%,rgba(194,145,255,.16),transparent 13%),
+  linear-gradient(90deg,rgba(13,7,28,.98),rgba(17,9,37,.96) 60%,rgba(10,7,22,.98));
+}
+header:before{
+ content:"";position:absolute;inset:auto 0 0;height:52px;opacity:.34;pointer-events:none;
+ background:
+  linear-gradient(135deg,transparent 0 43%,#090515 43.5% 48%,transparent 48.5%) 0 0/42px 52px repeat-x,
+  linear-gradient(45deg,transparent 0 42%,#090515 42.5% 49%,transparent 49.5%) 18px 0/54px 52px repeat-x;
+}
+header:after{
+ content:"";position:absolute;right:5%;top:-82px;width:210px;height:210px;border-radius:50%;
+ background:radial-gradient(circle at 40% 40%,#f4e8ff 0 2%,#c9a7ff 3% 10%,#9870d2 11% 22%,rgba(128,82,190,.2) 23% 60%,transparent 61%);
+ opacity:.55;filter:drop-shadow(0 0 22px #a45bff);pointer-events:none;
+}
+.top{max-width:1600px;gap:28px}
+.brand{gap:14px}
+.wolf{
+ width:68px;height:68px;border-radius:22px;font-size:42px;
+ background:linear-gradient(145deg,#6e31b8,#180d34);
+ border:2px solid #a950ff;box-shadow:0 0 0 4px #a64cff12,0 0 34px #9f45ff66;
+}
+.brand h1{font:800 clamp(25px,3vw,38px) Roboto, 'Helvetica Neue', Arial, sans-serif;letter-spacing:-1px}
+.brand span{font:700 clamp(17px,2vw,22px) Roboto, 'Helvetica Neue', Arial, sans-serif;color:#c77bff}
+.search{max-width:690px;border-radius:16px;border:1px solid #55327f;background:#0b0817;box-shadow:0 0 26px #8b35ff18}
+.search input{padding:15px 19px}
+.search button{
+ min-height:50px;padding:0 22px;
+ background:linear-gradient(110deg,#7024d5,#b72ff0);
+ box-shadow:inset 0 1px 0 #ffffff35;
+}
+.hint{max-width:1600px;text-align:center;margin-top:8px;color:#b6a6ca}
+.layout{
+ max-width:1600px;grid-template-columns:172px minmax(0,1fr);
+ gap:22px;padding:22px clamp(14px,2.4vw,36px);
+}
+nav{gap:7px;top:16px}
+nav a{font-size:14px;padding:13px 14px;border:1px solid transparent}
+nav a:hover,nav a.active{
+ background:linear-gradient(100deg,#6524ae,#321650);
+ border-color:#7937bb;color:#fff;box-shadow:0 5px 22px #7f32c42b;
+}
+nav a.active{border-left:4px solid #e45cff;padding-left:11px}
+main{min-width:0}
+.landing{
+ min-height:490px;border:1px solid #4d2a7b;border-radius:22px;
+ padding:clamp(28px,4vw,54px);
+ background:
+  radial-gradient(circle at 88% 25%,rgba(218,190,255,.22),transparent 13%),
+  linear-gradient(180deg,transparent 55%,rgba(7,4,18,.75)),
+  repeating-linear-gradient(90deg,transparent 0 60px,rgba(103,59,157,.045) 61px 62px),
+  radial-gradient(ellipse at 88% 10%,#4a2177 0,transparent 36%),
+  linear-gradient(125deg,#1b1033,#0c0819 68%,#1a0d30);
+ box-shadow:0 18px 55px #0008,inset 0 1px 0 #ffffff0b;
+}
+.landing:before{
+ content:"";position:absolute;right:0;bottom:0;width:46%;height:62%;opacity:.55;pointer-events:none;
+ background:
+  linear-gradient(135deg,transparent 0 46%,#080513 46.5% 53%,transparent 53.5%) 0 0/55px 100% repeat-x,
+  linear-gradient(45deg,transparent 0 43%,#080513 43.5% 52%,transparent 52.5%) 18px 0/67px 100% repeat-x;
+ clip-path:polygon(0 100%,0 64%,7% 76%,12% 36%,18% 72%,26% 25%,33% 72%,42% 42%,50% 70%,58% 15%,65% 69%,75% 34%,82% 75%,91% 22%,100% 70%,100% 100%);
+}
+.landing:after{content:"🐺";right:7%;bottom:3%;font-size:clamp(145px,22vw,270px);opacity:.16;filter:drop-shadow(0 0 32px #9d43ff)}
+.landing-inner{max-width:760px}
+.eyebrow{background:#56268a55;border-color:#9153c5;color:#e4caff}
+.landing h2{font-size:clamp(42px,5.5vw,70px);margin:23px 0 17px}
+.lead{max-width:660px;color:#d0c4df}
+.search-callout{margin-top:24px}
+.features{gap:12px}
+.feature-card{
+ background:linear-gradient(145deg,#1c1531ed,#100c20ed);
+ border:1px solid #493064;border-radius:15px;
+ box-shadow:inset 0 1px 0 #ffffff0a,0 8px 25px #0003;
+}
+.feature-card strong{font:700 16px Roboto}
+.profile-head{
+ min-height:128px;border:1px solid #4c2b79;border-radius:18px;padding:18px 22px;
+ background:
+  linear-gradient(90deg,rgba(18,10,35,.97),rgba(23,12,43,.88)),
+  radial-gradient(ellipse at 82% 20%,#7540a5,transparent 45%);
+ box-shadow:inset 0 1px 0 #ffffff0b,0 10px 30px #0004;
+}
+.profile-head:after{
+ content:"";position:absolute;inset:0 0 0 auto;width:38%;opacity:.3;pointer-events:none;
+ background:linear-gradient(135deg,transparent 0 45%,#080513 45.5% 52%,transparent 52.5%) 0 0/50px 100% repeat-x;
+ clip-path:polygon(0 100%,0 75%,10% 55%,17% 78%,28% 32%,36% 75%,48% 20%,57% 76%,67% 40%,75% 76%,86% 18%,100% 73%,100% 100%);
+}
+.avatar{width:100px;height:100px;border:3px solid #b75aff;box-shadow:0 0 0 5px #a64cff16,0 0 30px #9d43ff65}
+.profile-head>div{position:relative;z-index:1}
+.profile-head h2{font-size:clamp(27px,3vw,38px)}
+.profile-note{font-size:clamp(18px,2vw,24px);text-shadow:0 0 18px #b34aff}
+.pill{background:linear-gradient(100deg,#54258d,#6e2ba6)}
+.pill.status{background:#123a2d;color:#81f0b5}
+.grid{gap:12px;margin:13px 0 15px}
+.stat{
+ min-height:112px;padding:16px 18px;border-radius:15px;
+ background:linear-gradient(145deg,#1b1830,#110e20);
+ border:1px solid #3c2a5c;box-shadow:inset 0 1px 0 #ffffff08,0 7px 22px #0003;
+}
+.stat:nth-child(1){background:linear-gradient(145deg,#152b2a,#111523);border-color:#31534c}
+.stat:nth-child(2){background:linear-gradient(145deg,#2b172d,#171124);border-color:#59304f}
+.stat:nth-child(3){background:linear-gradient(145deg,#211b35,#151124)}
+.stat:nth-child(4){background:linear-gradient(145deg,#25163a,#151124)}
+.stat strong{font-size:clamp(25px,2.6vw,34px)}
+.card{
+ border-radius:16px;padding:17px;
+ background:linear-gradient(145deg,#1b1530,#100d1e);
+ border:1px solid #3d2b5e;box-shadow:inset 0 1px 0 #ffffff08,0 8px 24px #0003;
+}
+.card h3{font-size:17px}
+.row3{gap:12px}
+.art{border:1px solid #713a9e;box-shadow:0 0 20px #9a42ff20}
+.notice{border-radius:13px;background:#171027;border-color:#493064}
+.message{border-radius:13px}
+.notice a,.footer a{color:#d39aff;text-decoration:underline;text-underline-offset:3px}.legal{scroll-margin-top:20px}
+.footer{border-top:1px solid #291a42;margin-top:22px}
+#about{margin-top:22px}
+
+/* Desktop: align the dashboard like the approved reference */
+@media(min-width:1200px){
+ .layout{grid-template-columns:174px minmax(0,1fr);gap:22px}
+ .profile-head{padding:18px 24px}
+ .row3{grid-template-columns:1.12fr 1fr 1fr}
+}
+/* Tablet */
+@media(max-width:950px){
+ .layout{grid-template-columns:1fr;padding:17px 15px}
+ nav{flex-direction:row;overflow-x:auto;position:static;gap:7px}
+ nav a{white-space:nowrap;flex:0 0 auto}
+ .row3{grid-template-columns:1fr 1fr}
+ .row3 .card:last-child{grid-column:auto}
+}
+/* Mobile: deliberately redesigned, not simply scaled down */
+@media(max-width:650px){
+ body{background:radial-gradient(ellipse at 85% 0%,#39205b 0,transparent 36%),#080611}
+ header{padding:13px 12px 15px}
+ header:after{right:-75px;top:-108px;width:185px;height:185px}
+ .top{gap:13px}
+ .brand{gap:10px}
+ .wolf{width:49px;height:49px;border-radius:16px;font-size:29px}
+ .brand h1{font-size:25px;letter-spacing:-.7px}
+ .brand span{font-size:16px}
+ .search{border-radius:14px}
+ .search input{padding:13px 12px;font-size:14px}
+ .search button{min-height:46px;padding:0 13px;font-size:12px}
+ .hint{text-align:center;font-size:11px;margin-top:8px}
+ .layout{padding:12px 10px;gap:12px}
+ nav{margin:0 -1px;padding:0 0 3px;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ nav a{font-size:12px;padding:10px 12px;border-radius:11px}
+ nav a.active{padding-left:9px}
+ .landing{min-height:0;padding:27px 19px 24px;border-radius:18px}
+ .landing:before{width:78%;height:45%;opacity:.42}
+ .landing:after{right:-12px;bottom:4px;font-size:155px;opacity:.12}
+ .landing-inner{max-width:100%}
+ .eyebrow{font-size:9px;padding:6px 9px;letter-spacing:.45px}
+ .landing h2{font-size:43px;line-height:1.02;letter-spacing:-1.3px;margin:18px 0 12px}
+ .lead{font-size:14px;line-height:1.6;max-width:95%}
+ .search-callout{font-size:13px;margin-top:18px}
+ .features{grid-template-columns:1fr;gap:8px;margin-top:17px}
+ .feature-card{display:grid;grid-template-columns:34px 1fr;column-gap:8px;padding:12px}
+ .feature-card .symbol{grid-row:span 2;font-size:21px}
+ .feature-card strong{margin:0 0 3px;font-size:14px}
+ .feature-card p{font-size:12px}
+ .profile-head{padding:14px;gap:11px;min-height:0;border-radius:16px}
+ .avatar{width:68px;height:68px;font-size:31px;border-width:2px}
+ .profile-head h2{font-size:23px;margin-bottom:5px}
+ .pill{font-size:9px;padding:5px 8px;margin:2px 3px 2px 0}
+ .profile-message{font-size:11px;line-height:1.4;margin-top:5px}
+ .profile-note{display:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0 12px}
+ .stat{min-height:100px;padding:12px;border-radius:13px}
+ .stat .ico{font-size:21px}
+ .stat strong{font-size:25px;margin:5px 0 1px}
+ .stat small{font-size:11px}
+ .section-title{font-size:18px;margin:19px 0 10px}
+ .row3{grid-template-columns:1fr;gap:9px}
+ .row3 .card:last-child{grid-column:auto}
+ .card{padding:14px;border-radius:14px}
+ .card h3{font-size:15px;margin-bottom:12px}
+ .team-line{grid-template-columns:68px 1fr 38px;font-size:12px}
+ .feature{gap:11px}
+ .art{width:68px;height:74px;font-size:31px}
+ .feature strong{font-size:18px}
+ .feature p{font-size:12px}
+ .list div{font-size:12px}
+ .notice{font-size:12px;padding:12px}
+ .notice a,.footer a{color:#d39aff;text-decoration:underline;text-underline-offset:3px}.legal{scroll-margin-top:20px}
+.footer{font-size:11px;padding:19px 8px}
+}
+
+
+/* Typographie uniforme, proche de l'interface du jeu : sans-serif partout */
+html, body, body * { font-family: Roboto, 'Helvetica Neue', Arial, sans-serif !important; }
+.brand span, .profile-note { font-style: normal !important; }
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="top">
+    <a class="brand" id="homeBrand" href="#" aria-label="Retour à l'accueil Wolvesville Tracker">
+      <div class="wolf" aria-hidden="true">🐺</div>
+      <div><h1>Wolvesville</h1><span>Player Tracker</span></div>
+    </a>
+    <form class="search" id="searchForm" role="search">
+      <input id="username" name="username" type="search" maxlength="30" placeholder="Rechercher un pseudo..." autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Pseudo Wolvesville">
+      <button id="searchButton" type="submit">⌕ Rechercher</button>
+    </form>
+  </div>
+  <div class="hint">Recherche libre · Entrez le pseudo exact d’un joueur Wolvesville</div>
+</header>
+
+<div class="layout">
+  <nav aria-label="Navigation principale">
+    <a class="active" href="#home" data-nav="home">⌂ &nbsp; Accueil</a>
+    <a href="#stats" data-nav="stats">▥ &nbsp; Statistiques</a>
+    <a href="#records" data-nav="records">🏆 &nbsp; Infos joueur</a>
+    <a href="#about" data-nav="about">ⓘ &nbsp; À propos</a>
+  </nav>
+
+  <main>
+    <section class="landing" id="home">
+      <div class="landing-inner">
+        <span class="eyebrow"><i class="dot"></i> L’univers Wolvesville, côté statistiques</span>
+        <h2>Chaque joueur a<br>son <em>histoire.</em></h2>
+        <p class="lead">Retrouve les informations publiques des joueurs Wolvesville en quelques secondes. Entre simplement un pseudo dans la barre de recherche pour découvrir son profil.</p>
+        <div class="search-callout"><span class="arrow">⌕</span> Lance une recherche pour commencer</div>
+        <div class="features">
+          <article class="feature-card"><span class="symbol">👤</span><strong>Profils publics</strong><p>Niveau, avatar, ancienneté et statut disponibles.</p></article>
+          <article class="feature-card"><span class="symbol">📊</span><strong>Statistiques</strong><p>Victoires, défaites, équipes et temps de jeu si visibles.</p></article>
+          <article class="feature-card"><span class="symbol">🔎</span><strong>Recherche libre</strong><p>Aucun compte à créer sur ce site. Recherche par pseudo exact.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="profileArea" class="hidden" aria-live="polite">
+      <div id="feedback" class="message hidden" role="status"></div>
+      <div id="loading" class="hidden"><div class="message">Recherche du profil Wolvesville en cours…</div><div class="loadingbar"></div></div>
+
+      <section class="profile-head">
+        <div class="avatar" id="avatar">🐺</div>
+        <div>
+          <h2 id="playerName">—</h2>
+          <span class="pill" id="level">Niveau —</span>
+          <span class="pill status" id="playerStatus">Statut —</span>
+          <p class="profile-message" id="profileMeta">Les informations publiques du profil apparaîtront ici.</p>
+        </div>
+        <div class="profile-note">Le loup est en toi…</div>
+      </section>
+
+      <h3 class="section-title" id="stats">Statistiques générales</h3>
+      <div class="grid">
+        <article class="stat"><span class="ico green">🏆</span><strong id="wins">—</strong><small>Parties gagnées</small></article>
+        <article class="stat"><span class="ico red">💔</span><strong id="losses">—</strong><small>Parties perdues</small></article>
+        <article class="stat"><span class="ico">🤝</span><strong id="ties">—</strong><small>Égalités</small></article>
+        <article class="stat"><span class="ico purple">◷</span><strong id="playtime">—</strong><small>Temps de jeu</small></article>
+      </div>
+
+      <div class="row3">
+        <article class="card">
+          <h3>▥ Répartition des équipes</h3>
+          <div class="team-list" id="teamStats">
+            <p class="muted">Les données publiques des équipes apparaîtront ici.</p>
+          </div>
+        </article>
+        <article class="card">
+          <h3>✦ Profil Wolvesville</h3>
+          <div class="feature">
+            <div class="art" id="profileArt">🐺</div>
+            <div><strong id="profileLevel">Niveau —</strong><p id="rankInfo">Informations de classement non disponibles.</p></div>
+          </div>
+        </article>
+        <article class="card">
+          <h3>♡ Favoris du joueur</h3>
+          <div class="feature">
+            <div class="art">✧</div>
+            <div><strong id="favoriteCount">—</strong><p>Éléments favoris exposés publiquement par l’API.</p></div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="section-title" id="records">Autres informations</h3>
+      <div class="row3">
+        <article class="card"><h3>🏆 Activité en partie</h3><div class="list">
+          <div><span>Parties quittées avant la fin</span><b id="quitBefore">—</b></div>
+          <div><span>Départs après élimination</span><b id="quitAfter">—</b></div>
+          <div><span>Parties survécues</span><b id="survived">—</b></div>
+          <div><span>Joueurs éliminés</span><b id="killed">—</b></div>
+        </div></article>
+        <article class="card"><h3>🗓️ Présence</h3><div class="list">
+          <div><span>Compte créé</span><b id="created">—</b></div>
+          <div><span>Dernière connexion</span><b id="lastOnline">—</b></div>
+          <div><span>Roses reçues</span><b id="rosesReceived">—</b></div>
+          <div><span>Roses envoyées</span><b id="rosesSent">—</b></div>
+        </div></article>
+      </div>
+      <div class="notice" id="privacyNote"><b>À savoir :</b> certaines statistiques peuvent être masquées par le joueur. Dans ce cas, le site indique « Privé » au lieu d’inventer une valeur.</div>
+    </section>
+
+    <section class="notice" id="about">
+      <b>À propos de Wolvesville Tracker</b><br>
+      Un outil communautaire indépendant qui affiche certaines informations rendues accessibles par l’API publique de Wolvesville. Le site ne demande pas de compte aux visiteurs. Le pseudo saisi est transmis au serveur du site, puis à l’API Wolvesville pour effectuer la recherche.
+      <br><br><span class="muted">Les statistiques ne sont affichées que lorsque la réponse de l’API contient une valeur exploitable. Les données privées, absentes ou non prises en charge ne sont pas inventées.</span>
+    </section>
+    <section class="notice legal" id="legal">
+      <b>Mentions légales</b><br><br>
+      <b>Éditeur du site :</b> Yohan ALVES<br>
+      <b>Nom du site :</b> Wolvesville Tracker<br>
+      <b>Statut :</b> projet personnel indépendant<br>
+      <b>Contact :</b> <a href="mailto:yohanmlavs@gmail.com">yohanmlavs@gmail.com</a><br>
+      <b>Hébergement :</b> Vercel Inc. — hébergement via la plateforme Vercel (<a href="https://vercel.com" target="_blank" rel="noopener noreferrer">vercel.com</a>).<br><br>
+      <b>Indépendance :</b> Wolvesville Tracker est un projet non officiel, créé par Yohan ALVES. Il n’est ni édité, ni approuvé, ni sponsorisé par Wolvesville ou Wolvesville GmbH &amp; Co. KG. Les noms et éléments appartenant à Wolvesville restent la propriété de leurs ayants droit.<br><br>
+      <b>Sources des données :</b> les informations de profils affichées proviennent de l’API publique officielle de Wolvesville, sous réserve des champs effectivement renvoyés et des paramètres de confidentialité des joueurs. Documentation : <a href="https://api-docs.wolvesville.com/" target="_blank" rel="noopener noreferrer">API publique Wolvesville</a>.<br><br>
+      <b>Propriété intellectuelle :</b> la présentation, le code et les éléments propres à Wolvesville Tracker ne peuvent être reproduits sans autorisation. Les contenus et marques de tiers demeurent la propriété de leurs titulaires.
+    </section>
+    <section class="notice" id="privacy">
+      <b>Confidentialité et données personnelles</b><br><br>
+      Wolvesville Tracker ne propose pas de création de compte et ne demande pas de mot de passe Wolvesville. Pour une recherche, le pseudo saisi est envoyé au serveur du site afin d’interroger l’API officielle de Wolvesville. La clé API est conservée côté serveur et n’est pas intégrée au navigateur.<br><br>
+      Le site n’ajoute pas volontairement de base de données de recherches ni d’outil publicitaire ou d’analytique dans cette version. L’hébergeur peut toutefois traiter des données techniques de connexion dans le cadre de la fourniture et de la sécurité de son service ; consulte ses propres informations de confidentialité pour en connaître les modalités.<br><br>
+      Pour toute question relative au fonctionnement du site ou aux données affichées, contacte l’éditeur à <a href="mailto:yohanmlavs@gmail.com">yohanmlavs@gmail.com</a>.
+    </section>
+    <footer class="footer">🐺 Wolvesville Tracker · Créé par Yohan ALVES · <a href="#legal">Mentions légales</a> · <a href="#privacy">Confidentialité</a></footer>
+  </main>
+</div>
+
+<script>
+(() => {
+  const form = document.getElementById('searchForm');
+  const input = document.getElementById('username');
+  const button = document.getElementById('searchButton');
+  const landing = document.getElementById('home');
+  const profileArea = document.getElementById('profileArea');
+  const feedback = document.getElementById('feedback');
+  const loading = document.getElementById('loading');
+  let activeController = null;
+
+  const $ = id => document.getElementById(id);
+  const number = value => {
+    if (value === -1 || value === null || value === undefined || value === '') return 'Privé';
+    const n = Number(value);
+    return Number.isFinite(n) ? new Intl.NumberFormat('fr-FR').format(n) : '—';
+  };
+  const date = value => {
+    if (!value) return '—';
+    const d = new Date(value);
+    return Number.isNaN(d.getTime()) ? '—' : new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'long',year:'numeric'}).format(d);
+  };
+  const safeText = (id, value) => { $(id).textContent = value ?? '—'; };
+  const formatMinutes = value => {
+    if (value === -1 || value === null || value === undefined) return 'Privé';
+    const n = Number(value);
+    if (!Number.isFinite(n)) return '—';
+    const h = Math.floor(n / 60), m = n % 60;
+    if (h >= 24) return `${number(Math.floor(h/24))} j ${h%24} h`;
+    if (h > 0) return `${number(h)} h ${m} min`;
+    return `${number(m)} min`;
+  };
+  function showMessage(text, kind='') {
+    feedback.textContent = text;
+    feedback.className = 'message' + (kind ? ' '+kind : '');
+    feedback.classList.remove('hidden');
+  }
+  function hideMessage(){ feedback.classList.add('hidden'); feedback.textContent=''; }
+  function resetStats(){
+    ['wins','losses','ties','playtime','quitBefore','quitAfter','survived','killed','created','lastOnline','rosesReceived','rosesSent','rankInfo','favoriteCount','profileLevel'].forEach(id=>safeText(id,'—'));
+    $('teamStats').innerHTML='<p class="muted">Aucune donnée chargée.</p>';
+    $('avatar').textContent='🐺'; $('profileArt').textContent='🐺';
+    $('level').textContent='Niveau —'; $('playerStatus').textContent='Statut —';
+    $('profileMeta').textContent='Les informations publiques du profil apparaîtront ici.';
+  }
+  function showHome(){
+    if(activeController) activeController.abort();
+    input.value='';
+    profileArea.classList.add('hidden');
+    landing.classList.remove('hidden');
+    hideMessage(); loading.classList.add('hidden');
+    button.disabled=false; button.textContent='⌕ Rechercher';
+    resetStats();
+    history.replaceState(null,'',location.pathname);
+    window.scrollTo({top:0,behavior:'smooth'});
+    input.blur();
+  }
+  $('homeBrand').addEventListener('click',e=>{e.preventDefault();showHome();});
+  document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{
+    if(['stats','records'].includes(a.dataset.nav) && profileArea.classList.contains('hidden')){
+      e.preventDefault(); input.focus(); return;
+    }
+    document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+  }));
+
+  function renderTeams(g){
+    const teamTotal=(wins,losses)=>(
+      Number.isFinite(wins)&&Number.isFinite(losses)&&wins>=0&&losses>=0 ? wins+losses : null
+    );
+    const teams=[
+      ['Village',teamTotal(g.villageWinCount,g.villageLoseCount),'#7954ff'],
+      ['Loups',teamTotal(g.werewolfWinCount,g.werewolfLoseCount),'#b34cff'],
+      ['Solo',teamTotal(g.soloWinCount,g.soloLoseCount),'#e59b43']
+    ];
+    const usable=teams.filter(t=>Number.isFinite(t[1])&&t[1]>=0);
+    if(!usable.length){$('teamStats').innerHTML='<p class="muted">Statistiques privées ou non fournies.</p>';return;}
+    const max=Math.max(...usable.map(t=>t[1]),1);
+    $('teamStats').innerHTML=usable.map(([name,val])=>`<div class="team-line"><span>${name}</span><div class="track"><div class="fill" style="width:${Math.max(0,Math.min(100,val/max*100))}%"></div></div><b>${number(val)}</b></div>`).join('');
+  }
+
+  function renderProfile(p){
+    const g=p.gameStats||{};
+    safeText('playerName',p.username||'Joueur Wolvesville');
+    safeText('level',p.level===-1?'Niveau privé':`Niveau ${number(p.level)}`);
+    const states={PLAY:'En jeu',DEFAULT:'Disponible',DND:'Ne pas déranger',OFFLINE:'Hors ligne'};
+    safeText('playerStatus',states[p.status]||'Statut inconnu');
+    safeText('profileMeta',`Membre depuis le ${date(p.creationTime)} · Dernière activité : ${date(p.lastOnline)}`);
+    safeText('wins',number(g.totalWinCount));
+    safeText('losses',number(g.totalLoseCount));
+    safeText('ties',number(g.totalTieCount));
+    safeText('playtime',formatMinutes(g.totalPlayTimeInMinutes));
+    safeText('quitBefore',number(g.exitGameBySuicideCount));
+    safeText('quitAfter',number(g.exitGameAfterDeathCount));
+    safeText('survived',number(g.gamesSurvivedCount));
+    safeText('killed',number(g.gamesKilledCount));
+    safeText('created',date(p.creationTime));
+    safeText('lastOnline',date(p.lastOnline));
+    safeText('rosesReceived',number(p.receivedRosesCount));
+    safeText('rosesSent',number(p.sentRosesCount));
+    safeText('profileLevel',p.level===-1?'Niveau privé':`Niveau ${number(p.level)}`);
+    safeText('rankInfo',p.rankedSeasonSkill===-1?'Classement privé':`Score classé : ${number(p.rankedSeasonSkill)} · Parties classées : ${number(p.rankedSeasonPlayedCount)}`);
+    safeText('favoriteCount',Array.isArray(p.favorites)?`${number(p.favorites.length)} favori(s)`:'Non communiqué');
+    renderTeams(g);
+
+    const avatarUrl=(p.equippedAvatar&&p.equippedAvatar.url)||p.profileImageUrl||'';
+    $('avatar').replaceChildren();
+    $('profileArt').replaceChildren();
+    if(avatarUrl && /^https:\/\/[^ ]+/i.test(avatarUrl)){
+      const img=document.createElement('img'); img.src=avatarUrl; img.alt=`Avatar de ${p.username||'joueur'}`; img.referrerPolicy='no-referrer';
+      img.onerror=()=>{ $('avatar').textContent='🐺'; $('profileArt').textContent='🐺'; };
+      $('avatar').appendChild(img);
+      const img2=img.cloneNode(); $('profileArt').appendChild(img2);
+    }else{$('avatar').textContent='🐺';$('profileArt').textContent='🐺';}
+    $('privacyNote').innerHTML='<b>À savoir :</b> les champs marqués « Privé » sont masqués dans les paramètres du joueur. Les répartitions d’équipes sont calculées uniquement à partir des compteurs publics fournis par Wolvesville.';
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const username=input.value.trim();
+    if(!username){input.focus();showMessage('Entre un pseudo Wolvesville pour lancer la recherche.','error');return;}
+    if(username.length>30){showMessage('Le pseudo est trop long.','error');return;}
+    if(activeController) activeController.abort();
+    const controller=new AbortController();
+    activeController=controller;
+    button.textContent='Recherche…';
+    landing.classList.add('hidden'); profileArea.classList.remove('hidden');
+    loading.classList.remove('hidden'); hideMessage(); resetStats();
+    safeText('playerName',username);
+    try{
+      const response=await fetch(`/api/player?username=${encodeURIComponent(username)}`,{
+        method:'GET',headers:{'Accept':'application/json'},signal:controller.signal,cache:'no-store'
+      });
+      const payload=await response.json().catch(()=>({error:'Réponse serveur illisible.'}));
+      if(!response.ok) throw new Error(payload.error||`Erreur serveur (${response.status}).`);
+      if(!payload.profile || !payload.profile.username) throw new Error('Wolvesville n’a pas renvoyé de profil exploitable.');
+      if(controller!==activeController) return;
+      renderProfile(payload.profile);
+      hideMessage();
+      history.replaceState(null,'',`?player=${encodeURIComponent(payload.profile.username)}`);
+    }catch(err){
+      if(controller!==activeController || err.name==='AbortError') return;
+      showMessage(err.message||'La recherche a échoué. Réessaie dans un instant.','error');
+      history.replaceState(null,'',location.pathname);
+    }finally{
+      if(controller===activeController){
+        loading.classList.add('hidden');
+        button.disabled=false;button.textContent='⌕ Rechercher';
+        activeController=null;
+      }
+    }
+  });
+
+  // Le lien de partage ?player=... permet d'ouvrir un profil sans remplir la page d'accueil par défaut.
+  const initial=new URLSearchParams(location.search).get('player');
+  // Les pages ?player= ne sont pas indexées (voir vercel.json) : pas de canonical contradictoire.
+  if(initial) document.querySelector('link[rel="canonical"]')?.remove();
+  if(initial){input.value=initial;form.requestSubmit();}
+  else resetStats();
+})();
+</script>
+</body>
+</html>
