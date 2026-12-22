@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "functions": {
+    "api/player.js": {
+      "maxDuration": 15
+    }
+  },
+  "headers": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "player"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "player"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    }
+  ]
+}
