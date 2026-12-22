@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /api/
-
-Sitemap: https://wolvesville-player-tracker-9.vercel.app/sitemap.xml
